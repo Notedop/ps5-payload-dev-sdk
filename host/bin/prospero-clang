@@ -28,7 +28,22 @@ LIBS_DEPS="-lSceLibcInternal -lSceNet"
 LIBS_KERN="-lkernel_web"
 TU=""
 
+# Inspect response files without changing the arguments passed to Clang.
+WRAPPER_ARGS=("$@")
 for ARG in "$@"; do
+    if [[ "$ARG" == @* ]]; then
+        WRAPPER_SCAN=$(python3 "${SCRIPT_DIR}/ps5-wrapper-args.py" "$@") || exit $?
+        WRAPPER_ARGS=()
+        if [[ -n "$WRAPPER_SCAN" ]]; then
+            while IFS= read -r ARG; do
+                WRAPPER_ARGS+=("$ARG")
+            done <<< "$WRAPPER_SCAN"
+        fi
+        break
+    fi
+done
+
+for ARG in "${WRAPPER_ARGS[@]}"; do
     if [[ "$ARG" == "-nostdlibc" ||
           "$ARG" == "-nodefaultlibs" ]]; then
 	LIBS_C=""
@@ -42,6 +57,11 @@ for ARG in "$@"; do
     fi
     if [[ "$ARG" == "-nostartfiles" ||
           "$ARG" == "-c" ||
+          "$ARG" == "-E" ||
+          "$ARG" == "-S" ||
+          "$ARG" == "-fsyntax-only" ||
+          "$ARG" == "-M" ||
+          "$ARG" == "-MM" ||
           "$ARG" == "-shared" ]]; then
 	LIBS_CRT=""
     fi

@@ -27,6 +27,7 @@ TOOLS := bin/prospero-cmake \
          bin/prospero-llvm-config \
          bin/prospero-clang \
          bin/prospero-clang++ \
+         bin/ps5-wrapper-args.py \
          bin/prospero-deploy \
          bin/prospero-lld \
          bin/prospero-pkg-config \
