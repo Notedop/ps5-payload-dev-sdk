@@ -42,6 +42,8 @@ Assuming you have all the prerequisites and you are on a POSIX system,
 the binary distribution should work regardless of CPU architecture, e.g., x86_64, aarch64.
 
 ## Usage
+The compiler wrappers require Python 3 when arguments use `@response` files.
+
 ```console
 john@localhost:ps5-payload-dev/sdk$ export PS5_PAYLOAD_SDK=/opt/ps5-payload-sdk
 john@localhost:ps5-payload-dev/sdk$ make -C samples/hello_world
